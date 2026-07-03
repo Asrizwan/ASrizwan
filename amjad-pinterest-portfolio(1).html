@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Amjad Digital Portfolio</title>
+<meta name="description" content="Pinterest SEO, Rich Pins, account audits and e-commerce VA services for Etsy, Shopify and WooCommerce store owners."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --p:#E60023; --p2:#ff5c7a; --gold:#e8a33d;
+  --bg:#0c0c10; --bg2:#151519; --bg3:#1c1c22;
+  --ink:#f2f0ec; --ink2:#a5a2ac; --ink3:#cfcdd3;
+  --glass:rgba(255,255,255,.045); --gbord:rgba(255,255,255,.10); --gh:rgba(255,255,255,.08);
+  --pin-w:14px; --r:16px; --rs:9px; --tr:.35s cubic-bezier(.4,0,.2,1);
+}
+[data-theme=light]{
+  --bg:#faf8f5; --bg2:#f1ede6; --bg3:#e8e2d8;
+  --ink:#161414; --ink2:#6b6660; --ink3:#3d3a36;
+  --glass:rgba(255,255,255,.55); --gbord:rgba(0,0,0,.09); --gh:rgba(255,255,255,.85);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;transition:background var(--tr),color var(--tr)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+::selection{background:var(--p);color:#fff}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.08;letter-spacing:-.01em}
+.eyebrow{font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--p2);display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--p)}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+.section{padding:110px 0}
+.section-alt{background:var(--bg2)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tc{text-align:center}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.9rem;font-size:.86rem;font-weight:600;border-radius:100px;transition:all var(--tr)}
+.btn-p{background:var(--p);color:#fff;box-shadow:0 6px 24px rgba(230,0,35,.32)}
+.btn-p:hover{background:var(--p2);transform:translateY(-2px);box-shadow:0 10px 30px rgba(230,0,35,.4)}
+.btn-o{border:1.5px solid var(--gbord);color:var(--ink)}
+.btn-o:hover{border-color:var(--p2);color:var(--p2)}
+.btn-sm{padding:.6rem 1.4rem;font-size:.8rem}
+
+/* pin-shaped signature element */
+.pin{position:relative}
+.pin::before{content:'';position:absolute;width:0;height:0}
+
+/* NAV */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:100;height:70px;display:flex;align-items:center;transition:all var(--tr)}
+#navbar.scrolled{background:rgba(12,12,16,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--gbord)}
+[data-theme=light] #navbar.scrolled{background:rgba(250,248,245,.92)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem}
+.logo span{color:var(--p)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:.84rem;font-weight:500;color:var(--ink2);transition:color var(--tr)}
+.nav-links a:hover{color:var(--p2)}
+.nav-right{display:flex;align-items:center;gap:.8rem}
+.theme-btn{width:38px;height:38px;border-radius:50%;background:var(--glass);border:1px solid var(--gbord);display:flex;align-items:center;justify-content:center;transition:all var(--tr)}
+.theme-btn:hover{border-color:var(--p2)}
+.burger{display:none;flex-direction:column;gap:5px;padding:8px}
+.burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:all var(--tr)}
+.mob{display:none;position:fixed;inset:0;z-index:99;background:var(--bg);padding:96px 26px 40px;flex-direction:column;gap:1.5rem}
+.mob.open{display:flex}
+.mob a{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;border-bottom:1px solid var(--gbord);padding-bottom:1rem}
+
+/* HERO — corkboard of pins */
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:70px}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 70% 55% at 75% 30%,rgba(230,0,35,.14) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 5% 85%,rgba(232,163,61,.08) 0%,transparent 60%),var(--bg)}
+.hero-inner{position:relative;z-index:1;display:flex;justify-content:center;text-align:center}
+.hero-inner>div{max-width:720px}
+.hero-btns{justify-content:center}
+.hero-stats{justify-content:center}
+.badge{display:inline-flex;align-items:center;gap:.55rem;background:rgba(230,0,35,.1);border:1px solid rgba(230,0,35,.28);border-radius:100px;padding:.4rem 1.05rem;font-size:.76rem;font-weight:600;color:var(--p2);margin-bottom:1.6rem}
+.badge span{width:7px;height:7px;border-radius:50%;background:var(--p2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+h1.hero-h{font-size:clamp(2.4rem,5vw,4rem);font-weight:700;margin-bottom:1.3rem}
+h1.hero-h em{font-style:italic;font-weight:600;background:linear-gradient(135deg,var(--p),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:1.02rem;color:var(--ink2);max-width:460px;margin-bottom:2rem;line-height:1.75}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.6rem}
+.hero-stats{display:flex;gap:2.2rem}
+.hs-n{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:700}
+.hs-n span{color:var(--p)}
+.hs-l{font-size:.72rem;color:var(--ink2);margin-top:.15rem}
+
+/* ABOUT */
+.about-photo{border-radius:var(--r);overflow:hidden;border:1px solid var(--gbord);position:relative;width:220px;margin:0 auto;background:var(--bg3);aspect-ratio:1/1}
+.about-photo::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(165deg,rgba(230,0,35,.14),transparent 55%);pointer-events:none}
+.about-photo img{width:100%;height:100%;object-fit:contain;object-position:center}
+.about-col{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.tags{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.5rem}
+.tag{font-size:.76rem;font-weight:600;padding:.34rem .9rem;border-radius:100px;background:rgba(230,0,35,.1);border:1px solid rgba(230,0,35,.22);color:var(--p2)}
+.about-p{color:var(--ink2);line-height:1.85;margin-bottom:1rem;font-size:.97rem}
+
+/* GLASS CARD */
+.glass{background:var(--glass);border:1px solid var(--gbord);border-radius:var(--r);backdrop-filter:blur(14px);transition:background var(--tr),transform var(--tr),box-shadow var(--tr)}
+.glass:hover{background:var(--gh);transform:translateY(-5px);box-shadow:0 24px 50px rgba(0,0,0,.28)}
+
+/* SERVICES */
+.svc-tabs{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:3rem}
+.tab-btn{padding:.55rem 1.25rem;border-radius:100px;font-size:.8rem;font-weight:600;color:var(--ink2);background:var(--glass);border:1px solid var(--gbord);transition:all var(--tr)}
+.tab-btn.active,.tab-btn:hover{background:var(--p);color:#fff;border-color:var(--p)}
+.ptab-btn{padding:.55rem 1.25rem;border-radius:100px;font-size:.8rem;font-weight:600;color:var(--ink2);background:var(--glass);border:1px solid var(--gbord);transition:all var(--tr)}
+.ptab-btn.active,.ptab-btn:hover{background:var(--p);color:#fff;border-color:var(--p)}
+.tab-panel{display:none}
+.tab-panel.active{display:grid}
+.svc-card{padding:30px}
+.svc-icn{width:50px;height:50px;border-radius:13px;margin-bottom:1.1rem;background:linear-gradient(135deg,rgba(230,0,35,.16),rgba(255,92,122,.08));border:1px solid rgba(230,0,35,.22);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.svc-card h3{font-size:1.1rem;margin-bottom:.55rem;font-weight:700}
+.svc-card p{font-size:.86rem;color:var(--ink2);line-height:1.65}
+.svc-list{margin-top:.9rem;display:flex;flex-direction:column;gap:.4rem}
+.svc-list li{font-size:.8rem;color:var(--ink3);display:flex;gap:.5rem}
+.svc-list li::before{content:'—';color:var(--p2);flex-shrink:0}
+
+/* CASE STUDIES */
+.case-card{padding:32px;border-left:3px solid var(--p)}
+.case-meta{display:flex;gap:.55rem;margin-bottom:1rem;flex-wrap:wrap}
+.ctag{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.24rem .7rem;border-radius:100px;background:rgba(230,0,35,.12);color:var(--p2)}
+.case-card h3{font-size:1.18rem;font-weight:700;margin-bottom:.7rem}
+.case-card p{font-size:.86rem;color:var(--ink2);line-height:1.7}
+.case-res{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem}
+.cr-n{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;color:var(--p2)}
+.cr-l{font-size:.68rem;color:var(--ink2);margin-top:.1rem}
+
+/* TESTIMONIALS */
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.t-card{padding:30px}
+.stars{color:var(--gold);letter-spacing:.12em;margin-bottom:1rem;font-size:.95rem}
+.t-text{font-size:.87rem;color:var(--ink3);line-height:1.75;font-style:italic;margin-bottom:1.5rem}
+.t-auth{display:flex;align-items:center;gap:.8rem}
+.t-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--gold));display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:.86rem;color:#fff;flex-shrink:0}
+.t-name{font-weight:600;font-size:.87rem}
+.t-role{font-size:.73rem;color:var(--ink2)}
+
+/* PRICING */
+.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.p-card{padding:36px;text-align:center}
+.p-card.feat{background:linear-gradient(165deg,rgba(230,0,35,.12),rgba(255,92,122,.05));border-color:rgba(230,0,35,.35);position:relative}
+.feat-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--p);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .95rem;border-radius:100px;white-space:nowrap}
+.p-card h3{font-size:1.15rem;font-weight:700}
+.p-num{font-family:'Fraunces',serif;font-size:2.7rem;font-weight:700;margin:1.1rem 0 .2rem}
+.p-num sub{font-size:1.1rem;font-weight:600;vertical-align:super;margin-right:.15rem}
+.p-period{font-size:.78rem;color:var(--ink2);margin-bottom:1.6rem}
+.pf-list{text-align:left;margin:1.5rem 0 1.9rem;display:flex;flex-direction:column;gap:.7rem}
+.pf{display:flex;align-items:center;gap:.65rem;font-size:.84rem;color:var(--ink3)}
+.chk{color:#38c17a}.cross{color:var(--ink2);opacity:.5}
+.p-note{font-size:.72rem;color:var(--ink2);margin-top:1.1rem;text-align:center}
+.ptab-panel{display:none}
+.ptab-panel.active{display:grid}
+
+/* FAQ */
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:.7rem}
+.faq-item{border-radius:var(--rs);border:1px solid var(--gbord);overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.4rem;font-size:.92rem;font-weight:600;background:var(--glass);text-align:left;gap:1rem;transition:background var(--tr)}
+.faq-q:hover{background:var(--gh)}
+.faq-icon{font-size:1.2rem;color:var(--p2);transition:transform var(--tr);flex-shrink:0}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a-inner{padding:0 1.4rem 1.1rem;font-size:.86rem;color:var(--ink2);line-height:1.7}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-item.open .faq-a{max-height:300px}
+.faq-item.open .faq-q{background:var(--gh)}
+
+/* CONTACT */
+.c-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start}
+.c-info{display:flex;flex-direction:column;gap:1.5rem}
+.c-item{display:flex;gap:1rem;align-items:flex-start}
+.c-icn{width:44px;height:44px;border-radius:12px;flex-shrink:0;background:rgba(230,0,35,.1);border:1px solid rgba(230,0,35,.22);display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.c-lbl{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:.2rem}
+.c-val{font-size:.9rem}
+.fg{margin-bottom:1.15rem}
+.fg label{display:block;font-size:.76rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);margin-bottom:.5rem}
+.fc{width:100%;padding:.85rem 1.1rem;border-radius:var(--rs);background:var(--glass);border:1px solid var(--gbord);color:var(--ink);font-family:'Space Grotesk',sans-serif;font-size:.89rem;transition:border-color var(--tr),box-shadow var(--tr);outline:none}
+.fc:focus{border-color:var(--p2);box-shadow:0 0 0 3px rgba(230,0,35,.14)}
+textarea.fc{min-height:120px;resize:vertical}
+select.fc option{background:var(--bg2);color:var(--ink)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+#fmsg{margin-top:1rem;font-size:.84rem;padding:.85rem 1.05rem;border-radius:var(--rs);display:none}
+#fmsg.ok{background:rgba(56,193,122,.1);border:1px solid rgba(56,193,122,.3);color:#38c17a}
+#fmsg.err{background:rgba(230,0,35,.1);border:1px solid rgba(230,0,35,.3);color:var(--p2)}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--gbord);padding:60px 0 30px}
+.f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.f-brand p{font-size:.84rem;color:var(--ink2);line-height:1.75;margin-top:.8rem;max-width:280px}
+.f-col h4{font-family:'Fraunces',serif;font-size:.95rem;font-weight:700;margin-bottom:1rem}
+.f-col ul{display:flex;flex-direction:column;gap:.6rem}
+.f-col ul li a{font-size:.82rem;color:var(--ink2);transition:color var(--tr)}
+.f-col ul li a:hover{color:var(--p2)}
+.f-bot{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--gbord);flex-wrap:wrap;gap:1rem}
+.f-bot p{font-size:.78rem;color:var(--ink2)}
+.socials{display:flex;gap:.55rem}
+.sl{width:36px;height:36px;border-radius:50%;background:var(--glass);border:1px solid var(--gbord);display:flex;align-items:center;justify-content:center;font-size:.82rem;color:var(--ink2);transition:all var(--tr)}
+.sl:hover{background:var(--p);border-color:var(--p);color:#fff}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+#pbar{position:fixed;top:0;left:0;height:3px;z-index:200;background:linear-gradient(90deg,var(--p),var(--gold));width:0%}
+#btt{position:fixed;bottom:28px;right:28px;z-index:99;width:44px;height:44px;border-radius:50%;background:var(--p);color:#fff;font-size:1.05rem;box-shadow:0 6px 22px rgba(230,0,35,.35);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity var(--tr),transform var(--tr)}
+#btt.visible{opacity:1;pointer-events:auto}
+#btt:hover{transform:translateY(-3px)}
+
+@media(max-width:1024px){.t-grid{grid-template-columns:repeat(2,1fr)}.p-grid{grid-template-columns:1fr 1fr}.p-grid .p-card:last-child{grid-column:1/-1;max-width:380px;margin:0 auto}.f-grid{grid-template-columns:1fr 1fr}.f-brand{grid-column:1/-1}}
+@media(max-width:768px){
+  .section{padding:76px 0}
+  .g2,.g3,.c-wrap{grid-template-columns:1fr;gap:36px}
+  .hero-inner{grid-template-columns:1fr;gap:52px}
+  .board-wrap{order:-1}
+  .corkboard{width:260px;height:320px}
+  .pinshape{width:230px}
+  .ft1,.ft2,.ft3{display:none}
+  .t-grid,.p-grid{grid-template-columns:1fr}
+  .p-grid .p-card:last-child{max-width:100%}
+  .fr{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .f-bot{flex-direction:column;text-align:center}
+  .nav-links{display:none}
+  .burger{display:flex}
+  .hero-stats{gap:1.3rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="logo">Amjad<span>.</span></div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">☀️</button>
+      <a href="#contact" class="btn btn-p btn-sm" id="navCta" style="display:none">Hire Me</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mob" id="mobMenu">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#cases" onclick="closeMob()">Case Studies</a>
+  <a href="#testimonials" onclick="closeMob()">Reviews</a>
+  <a href="#pricing" onclick="closeMob()">Pricing</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="#contact" onclick="closeMob()" class="btn btn-p" style="justify-content:center;text-align:center">Hire Me →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="badge"><span></span>Available for new store partnerships</div>
+        <h1 class="hero-h">Turning pins into<br/><em>orders</em> for Etsy,<br/>Shopify & WooCommerce</h1>
+        <p class="hero-sub">Pinterest SEO, Rich Pins, and full e-commerce virtual assistance for US store owners who want steady, free organic traffic — not another paid ad bill.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-p">Work With Me →</a>
+          <a href="#cases" class="btn btn-o">See Results</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hs-n">8<span>+</span></div><div class="hs-l">Years Experience</div></div>
+          <div><div class="hs-n">200<span>+</span></div><div class="hs-l">Stores Optimized</div></div>
+          <div><div class="hs-n">40<span>M+</span></div><div class="hs-l">Monthly Impressions</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section section-alt">
+  <div class="container">
+    <div class="g2">
+      <div class="about-col reveal">
+        <div class="about-photo">
+          <img src="data:image/jpeg;base64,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" alt="Amjad — E-Commerce Pinterest Specialist"/>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <div class="eyebrow">About Me</div>
+        <h2 style="margin-bottom:1.1rem;font-size:clamp(1.7rem,3.5vw,2.5rem)">The Pinterest strategist behind thriving e-commerce stores</h2>
+        <p class="about-p">Hi, I'm Amjad, a Pinterest Marketing Specialist and E-Commerce Virtual Assistant with over 8 years of experience helping Etsy sellers, Shopify store owners, and WooCommerce merchants grow organic traffic and revenue.</p>
+        <p class="about-p">I don't just pin content, I build full Pinterest systems: keyword-optimized boards, Rich Pin setup, monthly reporting, and creative testing, so you can focus on running your business instead of your feed.</p>
+        <p class="about-p" style="margin-bottom:0">Working primarily with US-based clients, I help stores build a sustainable, evergreen traffic channel so you can stop renting attention through ads and start owning it.</p>
+        <div class="tags">
+          <span class="tag">Pinterest SEO</span><span class="tag">Rich Pins</span><span class="tag">Etsy VA</span>
+          <span class="tag">Shopify VA</span><span class="tag">WooCommerce VA</span><span class="tag">Content Creation</span>
+          <span class="tag">Account Audits</span><span class="tag">Analytics</span>
+        </div>
+        <div style="margin-top:1.9rem"><a href="#contact" class="btn btn-p">Let's Work Together →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="tc" style="margin-bottom:2.6rem">
+      <div class="eyebrow" style="justify-content:center">What I Do</div>
+      <h2 style="margin-bottom:.9rem">Services built for e-commerce growth</h2>
+      <p style="color:var(--ink2);max-width:560px;margin:0 auto;font-size:.94rem">Five service categories, one dedicated specialist — tailored to Etsy, Shopify, and WooCommerce store owners who are serious about growth.</p>
+    </div>
+
+    <div class="svc-tabs reveal">
+      <button class="tab-btn active" data-tab="pinterest">Pinterest</button>
+      <button class="tab-btn" data-tab="etsy">Etsy VA</button>
+      <button class="tab-btn" data-tab="shopify">Shopify VA</button>
+      <button class="tab-btn" data-tab="woo">WooCommerce VA</button>
+      <button class="tab-btn" data-tab="ecom">E-Commerce VA</button>
+    </div>
+
+    <div class="tab-panel active g3" id="tab-pinterest">
+      <div class="glass svc-card reveal"><div class="svc-icn">📌</div><h3>Pinterest SEO</h3><p>Keyword research, board optimization, and pin descriptions built to rank in Pinterest search and drive buyer-intent traffic to your store.</p><ul class="svc-list"><li>Keyword & niche research</li><li>Board structure optimization</li><li>Pin title & description SEO</li><li>Competitor analysis</li></ul></div>
+      <div class="glass svc-card reveal d1"><div class="svc-icn">🔗</div><h3>Rich Pins Setup</h3><p>Full Rich Pins configuration so your pins auto-sync with your store and display live price, availability, and product data.</p><ul class="svc-list"><li>Meta tag implementation</li><li>Pinterest validator testing</li><li>Product pin sync setup</li><li>Ongoing monitoring</li></ul></div>
+      <div class="glass svc-card reveal d2"><div class="svc-icn">🔍</div><h3>Pinterest Account Audit</h3><p>A full review of your current Pinterest presence, flagging missed opportunities and giving you a clear roadmap.</p><ul class="svc-list"><li>Profile & bio audit</li><li>Board & pin performance review</li><li>SEO gap analysis</li><li>Written action plan</li></ul></div>
+      <div class="glass svc-card reveal"><div class="svc-icn">📅</div><h3>Pinterest Management</h3><p>Monthly hands-on management so you never have to think about scheduling, consistency, or algorithm shifts again.</p><ul class="svc-list"><li>Daily/weekly pinning schedule</li><li>Community engagement</li><li>Monthly performance reports</li></ul></div>
+      <div class="glass svc-card reveal d1"><div class="svc-icn">🎨</div><h3>Content Creation</h3><p>On-brand pin graphics designed to stop the scroll and drive clicks straight to your listings.</p><ul class="svc-list"><li>Custom pin design (Canva)</li><li>Seasonal & promo pins</li><li>Video pin creation</li></ul></div>
+      <div class="glass svc-card reveal d2"><div class="svc-icn">📈</div><h3>Pinterest SEO Reporting</h3><p>Clear, jargon-free monthly reporting tied to store revenue — not vanity metrics.</p><ul class="svc-list"><li>Impressions & saves tracking</li><li>Link click attribution</li><li>Strategy adjustments</li></ul></div>
+    </div>
+
+    <div class="tab-panel g3" id="tab-etsy">
+      <div class="glass svc-card reveal"><div class="svc-icn">🛍️</div><h3>Etsy Listing Optimization</h3><p>SEO-optimized titles, tags, and descriptions that improve your rank in Etsy search.</p><ul class="svc-list"><li>Title & tag research</li><li>Description copywriting</li><li>Pricing strategy guidance</li></ul></div>
+      <div class="glass svc-card reveal d1"><div class="svc-icn">📦</div><h3>Etsy Shop Management</h3><p>Day-to-day support covering orders, messages, reviews, and shop updates.</p><ul class="svc-list"><li>Order & fulfillment tracking</li><li>Customer messaging</li><li>Review response management</li></ul></div>
+      <div class="glass svc-card reveal d2"><div class="svc-icn">📊</div><h3>Etsy Analytics & Reporting</h3><p>Monthly stats analysis with clear direction on what to scale and what to cut.</p><ul class="svc-list"><li>Conversion rate analysis</li><li>Top seller identification</li><li>Monthly growth report</li></ul></div>
+    </div>
+
+    <div class="tab-panel g3" id="tab-shopify">
+      <div class="glass svc-card reveal"><div class="svc-icn">🟢</div><h3>Shopify Product Management</h3><p>Product uploads, collections, and SEO so your store stays current and organized.</p><ul class="svc-list"><li>Bulk product upload</li><li>Collection & tag management</li><li>Image alt text optimization</li></ul></div>
+      <div class="glass svc-card reveal d1"><div class="svc-icn">⚙️</div><h3>Shopify Store Operations</h3><p>Ongoing operational support covering orders, returns, and customer queries.</p><ul class="svc-list"><li>Order management & tracking</li><li>Returns & refund processing</li><li>Customer support replies</li></ul></div>
+      <div class="glass svc-card reveal d2"><div class="svc-icn">🔌</div><h3>Pinterest × Shopify Integration</h3><p>Connect your catalog to Pinterest with Rich Pins and Shopping Ads — every product shoppable.</p><ul class="svc-list"><li>Pinterest Sales Channel setup</li><li>Product catalog sync</li><li>Conversion tracking</li></ul></div>
+    </div>
+
+    <div class="tab-panel g3" id="tab-woo">
+      <div class="glass svc-card reveal"><div class="svc-icn">🔵</div><h3>WooCommerce Product Management</h3><p>Product uploads, variations, and SEO metadata handled end to end.</p><ul class="svc-list"><li>Product & variation setup</li><li>Yoast/Rank Math SEO</li><li>Stock & inventory updates</li></ul></div>
+      <div class="glass svc-card reveal d1"><div class="svc-icn">🛒</div><h3>WooCommerce Store Support</h3><p>Ongoing support to keep your store operational and customers happy.</p><ul class="svc-list"><li>Order processing & fulfillment</li><li>Plugin update management</li><li>Weekly health checks</li></ul></div>
+      <div class="glass svc-card reveal d2"><div class="svc-icn">📌</div><h3>Pinterest × WooCommerce Setup</h3><p>Plugin installation, Rich Pin verification, and catalog feed optimization.</p><ul class="svc-list"><li>Plugin setup & configuration</li><li>Rich Pin verification</li><li>Pinterest tag installation</li></ul></div>
+    </div>
+
+    <div class="tab-panel g3" id="tab-ecom">
+      <div class="glass svc-card reveal"><div class="svc-icn">💼</div><h3>General E-Commerce VA</h3><p>Flexible, detail-oriented support without the cost of a full-time hire.</p><ul class="svc-list"><li>Inbox management</li><li>Supplier communication</li><li>Data entry & reporting</li></ul></div>
+      <div class="glass svc-card reveal d1"><div class="svc-icn">📧</div><h3>Customer Service</h3><p>Professional, on-brand support that protects your seller ratings.</p><ul class="svc-list"><li>Email & chat support</li><li>Dispute & claim handling</li><li>FAQ & template creation</li></ul></div>
+      <div class="glass svc-card reveal d2"><div class="svc-icn">🚀</div><h3>Store Launch Support</h3><p>End-to-end setup for new stores — getting you to your first sale faster.</p><ul class="svc-list"><li>Store setup & branding</li><li>Pinterest account setup</li><li>Launch strategy</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases" class="section section-alt">
+  <div class="container">
+    <div class="tc" style="margin-bottom:2.6rem">
+      <div class="eyebrow" style="justify-content:center">Case Studies</div>
+      <h2 style="margin-bottom:.9rem">Real results for real stores</h2>
+      <p style="color:var(--ink2);max-width:500px;margin:0 auto;font-size:.94rem">Actual outcomes from stores I've personally managed on Pinterest — no projections.</p>
+    </div>
+    <div class="g3">
+      <div class="glass case-card reveal">
+        <div class="case-meta"><span class="ctag">Etsy</span><span class="ctag">Home Decor</span></div>
+        <h3>From 2K to 280K monthly Pinterest views</h3>
+        <p>A home decor Etsy seller was pinning randomly with no strategy. I rebuilt their board structure, rewrote 200+ pin descriptions, and set a consistent daily pinning schedule.</p>
+        <div class="case-res"><div><div class="cr-n">140x</div><div class="cr-l">Impression Growth</div></div><div><div class="cr-n">+312%</div><div class="cr-l">Etsy Traffic</div></div><div><div class="cr-n">4 mo</div><div class="cr-l">Time Frame</div></div></div>
+      </div>
+      <div class="glass case-card reveal d1">
+        <div class="case-meta"><span class="ctag">Shopify</span><span class="ctag">Jewelry</span></div>
+        <h3>Pinterest becomes the #1 traffic source</h3>
+        <p>A jewelry Shopify store had Pinterest set up but unused. I activated Rich Pins, set up the Sales Channel, and ran a content strategy around gift-intent keywords.</p>
+        <div class="case-res"><div><div class="cr-n">#1</div><div class="cr-l">Traffic Source</div></div><div><div class="cr-n">$18K</div><div class="cr-l">Monthly Rev Lift</div></div><div><div class="cr-n">6 mo</div><div class="cr-l">Time Frame</div></div></div>
+      </div>
+      <div class="glass case-card reveal d2">
+        <div class="case-meta"><span class="ctag">WooCommerce</span><span class="ctag">Baby Products</span></div>
+        <h3>0 to 1M impressions from a cold start</h3>
+        <p>A brand-new WooCommerce store in the baby niche. I set up Pinterest from scratch with Rich Pins and a 90-day content calendar targeting parenting keywords.</p>
+        <div class="case-res"><div><div class="cr-n">1M+</div><div class="cr-l">Monthly Views</div></div><div><div class="cr-n">+890%</div><div class="cr-l">Store Sessions</div></div><div><div class="cr-n">5 mo</div><div class="cr-l">Time Frame</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="tc" style="margin-bottom:2.6rem">
+      <div class="eyebrow" style="justify-content:center">Client Reviews</div>
+      <h2>What store owners say</h2>
+    </div>
+    <div class="t-grid">
+      <div class="glass t-card reveal"><div class="stars">★★★★★</div><p class="t-text">"Amjad transformed our Etsy shop's Pinterest presence. We went from 5K monthly views to over 400K in five months, and our best revenue year ever followed."</p><div class="t-auth"><div class="t-av">SR</div><div><div class="t-name">Sarah Reynolds</div><div class="t-role">Owner, The Cozy Loft — Etsy</div></div></div></div>
+      <div class="glass t-card reveal d1"><div class="stars">★★★★★</div><p class="t-text">"I had no idea Pinterest could be this powerful for Shopify. Rich Pins, organized boards, and a content plan that still drives sales months later."</p><div class="t-auth"><div class="t-av">MK</div><div><div class="t-name">Marcus Kim</div><div class="t-role">Founder, Lumière Jewelry — Shopify</div></div></div></div>
+      <div class="glass t-card reveal d2"><div class="stars">★★★★★</div><p class="t-text">"Amjad built our entire Pinterest strategy and connected our catalog. We hit 1 million monthly views without spending a dollar on ads."</p><div class="t-auth"><div class="t-av">JT</div><div><div class="t-name">Jessica Torres</div><div class="t-role">CEO, Little Sprouts Co. — WooCommerce</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section section-alt">
+  <div class="container">
+    <div class="tc" style="margin-bottom:2.6rem">
+      <div class="eyebrow" style="justify-content:center">Pricing</div>
+      <h2 style="margin-bottom:.9rem">Simple, transparent plans</h2>
+      <p style="color:var(--ink2);max-width:560px;margin:0 auto;font-size:.94rem">Each service is priced separately so you only pay for what you need. Month-to-month, cancel anytime. Every plan starts with a free 30-minute strategy call.</p>
+    </div>
+
+    <div class="svc-tabs reveal">
+      <button class="ptab-btn active" data-ptab="pinterest">Pinterest</button>
+      <button class="ptab-btn" data-ptab="etsy">Etsy VA</button>
+      <button class="ptab-btn" data-ptab="shopify">Shopify VA</button>
+      <button class="ptab-btn" data-ptab="woo">WooCommerce VA</button>
+      <button class="ptab-btn" data-ptab="ecom">E-Commerce VA</button>
+    </div>
+
+    <!-- Pinterest SEO Pricing -->
+    <div class="ptab-panel p-grid active" id="ptab-pinterest">
+      <div class="glass p-card reveal">
+        <h3>Starter</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">For new sellers getting started on Pinterest</p>
+        <div class="p-num"><sub>$</sub>299</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Account setup & optimization</div>
+          <div class="pf"><span class="chk">✓</span>30 pins per month</div>
+          <div class="pf"><span class="chk">✓</span>Board creation & SEO (up to 10)</div>
+          <div class="pf"><span class="chk">✓</span>Monthly analytics report</div>
+          <div class="pf"><span class="cross">✗</span>Rich Pins setup</div>
+          <div class="pf"><span class="cross">✗</span>Custom pin design</div>
+        </div>
+        <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='Pinterest Management'">Get Started</a>
+      </div>
+      <div class="glass p-card feat reveal d1">
+        <div class="feat-badge">Most Popular</div>
+        <h3>Growth</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">For stores ready to scale Pinterest traffic</p>
+        <div class="p-num"><sub>$</sub>599</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Everything in Starter</div>
+          <div class="pf"><span class="chk">✓</span>90 pins per month</div>
+          <div class="pf"><span class="chk">✓</span>Rich Pins setup & verification</div>
+          <div class="pf"><span class="chk">✓</span>Custom pin design (20/mo)</div>
+          <div class="pf"><span class="chk">✓</span>Bi-weekly strategy calls</div>
+          <div class="pf"><span class="chk">✓</span>Pinterest account audit included</div>
+        </div>
+        <a href="#contact" class="btn btn-p" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='Pinterest Management'">Get Started →</a>
+      </div>
+      <div class="glass p-card reveal d2">
+        <h3>Authority</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">Full-service Pinterest strategy for serious brands</p>
+        <div class="p-num"><sub>$</sub>899</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Everything in Growth</div>
+          <div class="pf"><span class="chk">✓</span>150+ pins per month</div>
+          <div class="pf"><span class="chk">✓</span>Unlimited pin designs</div>
+          <div class="pf"><span class="chk">✓</span>Content creation calendar</div>
+          <div class="pf"><span class="chk">✓</span>Weekly strategy calls</div>
+          <div class="pf"><span class="chk">✓</span>Priority response (within 4h)</div>
+        </div>
+        <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='Pinterest Management'">Get Started</a>
+      </div>
+    </div>
+
+    <!-- Etsy VA Pricing -->
+    <div class="ptab-panel p-grid" id="ptab-etsy">
+      <div class="glass p-card reveal">
+        <h3>Basic</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">Listing help for small Etsy shops</p>
+        <div class="p-num"><sub>$</sub>249</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Up to 15 listing optimizations</div>
+          <div class="pf"><span class="chk">✓</span>Title & tag SEO research</div>
+          <div class="pf"><span class="chk">✓</span>Basic shop setup review</div>
+          <div class="pf"><span class="cross">✗</span>Order & message management</div>
+          <div class="pf"><span class="cross">✗</span>Analytics reporting</div>
+        </div>
+        <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='Etsy VA Services'">Get Started</a>
+      </div>
+      <div class="glass p-card feat reveal d1">
+        <div class="feat-badge">Most Popular</div>
+        <h3>Standard</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">Hands-on daily shop management</p>
+        <div class="p-num"><sub>$</sub>499</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Everything in Basic</div>
+          <div class="pf"><span class="chk">✓</span>Up to 40 listing optimizations</div>
+          <div class="pf"><span class="chk">✓</span>Order & fulfillment tracking</div>
+          <div class="pf"><span class="chk">✓</span>Customer messaging support</div>
+          <div class="pf"><span class="chk">✓</span>Monthly analytics report</div>
+        </div>
+        <a href="#contact" class="btn btn-p" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='Etsy VA Services'">Get Started →</a>
+      </div>
+      <div class="glass p-card reveal d2">
+        <h3>Premium</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">Full-service Etsy shop growth</p>
+        <div class="p-num"><sub>$</sub>799</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Everything in Standard</div>
+          <div class="pf"><span class="chk">✓</span>Unlimited listing optimizations</div>
+          <div class="pf"><span class="chk">✓</span>Review response management</div>
+          <div class="pf"><span class="chk">✓</span>Pinterest × Etsy integration</div>
+          <div class="pf"><span class="chk">✓</span>Weekly strategy calls</div>
+        </div>
+        <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='Etsy VA Services'">Get Started</a>
+      </div>
+    </div>
+
+    <!-- Shopify VA Pricing -->
+    <div class="ptab-panel p-grid" id="ptab-shopify">
+      <div class="glass p-card reveal">
+        <h3>Basic</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">Product & catalog support</p>
+        <div class="p-num"><sub>$</sub>299</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Up to 25 product uploads</div>
+          <div class="pf"><span class="chk">✓</span>Collection & tag organization</div>
+          <div class="pf"><span class="chk">✓</span>Image alt text optimization</div>
+          <div class="pf"><span class="cross">✗</span>Order management</div>
+          <div class="pf"><span class="cross">✗</span>Pinterest sales channel setup</div>
+        </div>
+        <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='Shopify VA Services'">Get Started</a>
+      </div>
+      <div class="glass p-card feat reveal d1">
+        <div class="feat-badge">Most Popular</div>
+        <h3>Standard</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">Full daily store operations</p>
+        <div class="p-num"><sub>$</sub>549</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Everything in Basic</div>
+          <div class="pf"><span class="chk">✓</span>Unlimited product uploads</div>
+          <div class="pf"><span class="chk">✓</span>Order management & tracking</div>
+          <div class="pf"><span class="chk">✓</span>Returns & refund processing</div>
+          <div class="pf"><span class="chk">✓</span>Pinterest Sales Channel setup</div>
+        </div>
+        <a href="#contact" class="btn btn-p" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='Shopify VA Services'">Get Started →</a>
+      </div>
+      <div class="glass p-card reveal d2">
+        <h3>Premium</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">Full-service Shopify growth partner</p>
+        <div class="p-num"><sub>$</sub>899</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Everything in Standard</div>
+          <div class="pf"><span class="chk">✓</span>Customer support replies</div>
+          <div class="pf"><span class="chk">✓</span>Product catalog sync & conversion tracking</div>
+          <div class="pf"><span class="chk">✓</span>Weekly strategy calls</div>
+          <div class="pf"><span class="chk">✓</span>Priority response (within 4h)</div>
+        </div>
+        <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='Shopify VA Services'">Get Started</a>
+      </div>
+    </div>
+
+    <!-- WooCommerce VA Pricing -->
+    <div class="ptab-panel p-grid" id="ptab-woo">
+      <div class="glass p-card reveal">
+        <h3>Basic</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">Product & SEO metadata setup</p>
+        <div class="p-num"><sub>$</sub>279</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Up to 25 product/variation setups</div>
+          <div class="pf"><span class="chk">✓</span>Yoast/Rank Math SEO basics</div>
+          <div class="pf"><span class="chk">✓</span>Stock & inventory updates</div>
+          <div class="pf"><span class="cross">✗</span>Order processing</div>
+          <div class="pf"><span class="cross">✗</span>Rich Pin verification</div>
+        </div>
+        <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='WooCommerce VA Services'">Get Started</a>
+      </div>
+      <div class="glass p-card feat reveal d1">
+        <div class="feat-badge">Most Popular</div>
+        <h3>Standard</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">Ongoing store support & maintenance</p>
+        <div class="p-num"><sub>$</sub>529</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Everything in Basic</div>
+          <div class="pf"><span class="chk">✓</span>Unlimited product/variation setups</div>
+          <div class="pf"><span class="chk">✓</span>Order processing & fulfillment</div>
+          <div class="pf"><span class="chk">✓</span>Plugin update management</div>
+          <div class="pf"><span class="chk">✓</span>Pinterest tag installation</div>
+        </div>
+        <a href="#contact" class="btn btn-p" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='WooCommerce VA Services'">Get Started →</a>
+      </div>
+      <div class="glass p-card reveal d2">
+        <h3>Premium</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">Full-service WooCommerce growth partner</p>
+        <div class="p-num"><sub>$</sub>849</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Everything in Standard</div>
+          <div class="pf"><span class="chk">✓</span>Weekly health checks</div>
+          <div class="pf"><span class="chk">✓</span>Rich Pin verification & feed optimization</div>
+          <div class="pf"><span class="chk">✓</span>Weekly strategy calls</div>
+          <div class="pf"><span class="chk">✓</span>Priority response (within 4h)</div>
+        </div>
+        <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='WooCommerce VA Services'">Get Started</a>
+      </div>
+    </div>
+
+    <!-- E-Commerce VA Pricing -->
+    <div class="ptab-panel p-grid" id="ptab-ecom">
+      <div class="glass p-card reveal">
+        <h3>Part-Time</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">10 hrs/week of general VA support</p>
+        <div class="p-num"><sub>$</sub>349</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Inbox management</div>
+          <div class="pf"><span class="chk">✓</span>Data entry & reporting</div>
+          <div class="pf"><span class="chk">✓</span>Supplier communication</div>
+          <div class="pf"><span class="cross">✗</span>Customer service coverage</div>
+          <div class="pf"><span class="cross">✗</span>Store launch support</div>
+        </div>
+        <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='E-Commerce VA'">Get Started</a>
+      </div>
+      <div class="glass p-card feat reveal d1">
+        <div class="feat-badge">Most Popular</div>
+        <h3>Full-Time</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">20 hrs/week dedicated VA support</p>
+        <div class="p-num"><sub>$</sub>649</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Everything in Part-Time</div>
+          <div class="pf"><span class="chk">✓</span>Email & chat customer service</div>
+          <div class="pf"><span class="chk">✓</span>Dispute & claim handling</div>
+          <div class="pf"><span class="chk">✓</span>FAQ & template creation</div>
+          <div class="pf"><span class="chk">✓</span>Bi-weekly strategy calls</div>
+        </div>
+        <a href="#contact" class="btn btn-p" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='E-Commerce VA'">Get Started →</a>
+      </div>
+      <div class="glass p-card reveal d2">
+        <h3>Dedicated</h3>
+        <p style="color:var(--ink2);font-size:.84rem;margin-top:.4rem">Full-time, priority-access VA partner</p>
+        <div class="p-num"><sub>$</sub>999</div><div class="p-period">per month</div>
+        <div class="pf-list">
+          <div class="pf"><span class="chk">✓</span>Everything in Full-Time</div>
+          <div class="pf"><span class="chk">✓</span>Store launch support</div>
+          <div class="pf"><span class="chk">✓</span>Multi-platform coverage</div>
+          <div class="pf"><span class="chk">✓</span>Weekly strategy calls</div>
+          <div class="pf"><span class="chk">✓</span>Priority response (within 4h)</div>
+        </div>
+        <a href="#contact" class="btn btn-o" style="width:100%;justify-content:center" onclick="document.getElementById('sv').value='E-Commerce VA'">Get Started</a>
+      </div>
+    </div>
+
+    <p class="tc" style="color:var(--ink2);font-size:.84rem;margin-top:1.8rem">Need a custom plan or bundle multiple services? <a href="#contact" style="color:var(--p2)">Let's talk →</a></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="tc" style="margin-bottom:2.6rem">
+      <div class="eyebrow" style="justify-content:center">FAQ</div>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><button class="faq-q">How long until I see results from Pinterest?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Most clients see measurable impression growth within 30–60 days and meaningful traffic increases within 90–120 days. Pinterest content has an exceptionally long lifespan — a well-optimized pin can drive traffic for years.</div></div></div>
+      <div class="faq-item"><button class="faq-q">Do you work with Etsy, Shopify, and WooCommerce?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Yes. Each platform has different Pinterest integration requirements, and I'm experienced with all three including Rich Pins, catalog syncing, and the Pinterest Sales Channel for Shopify.</div></div></div>
+      <div class="faq-item"><button class="faq-q">What are Rich Pins and do I need them?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Rich Pins automatically pull price, availability, and product name from your store into your pins. They meaningfully improve click-through rates and are included in the Growth and Authority plans.</div></div></div>
+      <div class="faq-item"><button class="faq-q">Do you create the pin graphics?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Yes — I design all pin graphics in Canva, aligned to your brand's colors and fonts. You share a brand kit and I handle the rest.</div></div></div>
+      <div class="faq-item"><button class="faq-q">Will you need access to my Pinterest account?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Yes, as a Claimed Account manager or via Pinterest Business Access. You keep full ownership and can revoke access at any time.</div></div></div>
+      <div class="faq-item"><button class="faq-q">Is there a minimum contract length?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">No. All plans are month-to-month with 14 days' notice to cancel — though I recommend at least 3 months to build real momentum.</div></div></div>
+      <div class="faq-item"><button class="faq-q">How is Pinterest different from Instagram or TikTok?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Pinterest is a search engine, not a social feed — people arrive with buying intent. Pins also don't expire after 24–48 hours; a great pin can drive sales for 2–3 years.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section section-alt">
+  <div class="container">
+    <div class="tc" style="margin-bottom:2.6rem">
+      <div class="eyebrow" style="justify-content:center">Contact</div>
+      <h2 style="margin-bottom:.9rem">Let's grow your store on Pinterest</h2>
+      <p style="color:var(--ink2);max-width:480px;margin:0 auto;font-size:.94rem">Fill out the form and I'll reply within 24 hours. The strategy call is free.</p>
+    </div>
+    <div class="c-wrap">
+      <div class="c-info reveal">
+        <div class="c-item"><div class="c-icn">📧</div><div><div class="c-lbl">Email</div><div class="c-val">asrizwan2007@gmail.com</div></div></div>
+        <div class="c-item"><div class="c-icn">📍</div><div><div class="c-lbl">Serving</div><div class="c-val">US-Based Clients & Worldwide</div></div></div>
+        <div class="c-item"><div class="c-icn">🕐</div><div><div class="c-lbl">Response Time</div><div class="c-val">Within 24 hours</div></div></div>
+        <div class="c-item"><div class="c-icn">📅</div><div><div class="c-lbl">Free Strategy Call</div><div class="c-val">30 minutes — Zoom or Google Meet</div></div></div>
+        <div class="glass" style="padding:24px;margin-top:.8rem">
+          <p style="font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:.8rem">Platforms I specialize in</p>
+          <div class="tags"><span class="tag">Pinterest</span><span class="tag">Etsy</span><span class="tag">Shopify</span><span class="tag">WooCommerce</span></div>
+        </div>
+      </div>
+      <div class="glass reveal d1" style="padding:38px">
+        <form id="contactForm">
+          <div class="fr">
+            <div class="fg"><label for="fn">First Name *</label><input type="text" id="fn" class="fc" placeholder="Jane" required/></div>
+            <div class="fg"><label for="ln">Last Name *</label><input type="text" id="ln" class="fc" placeholder="Smith" required/></div>
+          </div>
+          <div class="fg"><label for="em">Email Address *</label><input type="email" id="em" class="fc" placeholder="jane@yourstore.com" required/></div>
+          <div class="fg"><label for="pl">Your Platform *</label>
+            <select id="pl" class="fc" required>
+              <option value="">Select your platform...</option>
+              <option>Etsy</option><option>Shopify</option><option>WooCommerce</option><option>Multiple Platforms</option><option>Not yet launched</option>
+            </select>
+          </div>
+          <div class="fg"><label for="sv">Service Interested In *</label>
+            <select id="sv" class="fc" required>
+              <option value="">Select a service...</option>
+              <option>Pinterest SEO</option><option>Rich Pins Setup</option><option>Pinterest Account Audit</option>
+              <option>Pinterest Management</option><option>Content Creation</option><option>Etsy VA Services</option>
+              <option>Shopify VA Services</option><option>WooCommerce VA Services</option>
+              <option>E-Commerce VA</option><option>Multiple Services</option>
+            </select>
+          </div>
+          <div class="fg"><label for="ms">Tell Me About Your Store *</label><textarea id="ms" class="fc" placeholder="What does your store sell, what's your current Pinterest situation, and what's your goal?" required></textarea></div>
+          <button type="submit" class="btn btn-p" style="width:100%;justify-content:center;font-size:.95rem;padding:1rem">Send Message →</button>
+          <div id="fmsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div class="f-brand">
+        <div class="logo" style="font-size:1.4rem">Amjad<span>.</span></div>
+        <p>Pinterest Marketing Specialist & E-Commerce VA for Etsy, Shopify, and WooCommerce store owners in the USA and worldwide.</p>
+        <div class="socials" style="margin-top:1.1rem">
+          <a href="#" class="sl" title="Pinterest">P</a>
+          <a href="#" class="sl" title="LinkedIn">in</a>
+          <a href="mailto:asrizwan2007@gmail.com" class="sl" title="Email">@</a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Services</h4>
+        <ul><li><a href="#services">Pinterest SEO</a></li><li><a href="#services">Rich Pins Setup</a></li><li><a href="#services">Account Audit</a></li><li><a href="#services">Etsy VA</a></li><li><a href="#services">Shopify VA</a></li><li><a href="#services">WooCommerce VA</a></li></ul>
+      </div>
+      <div class="f-col">
+        <h4>Quick Links</h4>
+        <ul><li><a href="#about">About</a></li><li><a href="#cases">Case Studies</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="f-bot">
+      <p>© 2026 Amjad. Pinterest Marketing Specialist. All rights reserved.</p>
+      <p>asrizwan2007@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+const html=document.documentElement, themeBtn=document.getElementById('themeToggle');
+themeBtn.addEventListener('click',()=>{
+  const dark = html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme', dark?'light':'dark');
+  themeBtn.textContent = dark?'🌙':'☀️';
+});
+const navbar=document.getElementById('navbar'), navCta=document.getElementById('navCta');
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY>60;
+  navbar.classList.toggle('scrolled',s);
+  navCta.style.display=s?'inline-flex':'none';
+  document.getElementById('pbar').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';
+  document.getElementById('btt').classList.toggle('visible',window.scrollY>400);
+});
+const burger=document.getElementById('burger'), mobMenu=document.getElementById('mobMenu');
+burger.addEventListener('click',()=>{
+  mobMenu.classList.toggle('open');
+  const sp=burger.querySelectorAll('span');
+  if(mobMenu.classList.contains('open')){sp[0].style.transform='rotate(45deg) translate(5px,5px)';sp[1].style.opacity='0';sp[2].style.transform='rotate(-45deg) translate(5px,-5px)'}
+  else{sp.forEach(s=>{s.style.transform='';s.style.opacity=''})}
+});
+function closeMob(){mobMenu.classList.remove('open');burger.querySelectorAll('span').forEach(s=>{s.style.transform='';s.style.opacity=''})}
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>{p.classList.remove('active');p.style.display='none'});
+    btn.classList.add('active');
+    const p=document.getElementById('tab-'+btn.dataset.tab);
+    if(p){p.classList.add('active');p.style.display='grid'}
+  });
+});
+document.querySelectorAll('.ptab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.ptab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.ptab-panel').forEach(p=>{p.classList.remove('active');p.style.display='none'});
+    btn.classList.add('active');
+    const p=document.getElementById('ptab-'+btn.dataset.ptab);
+    if(p){p.classList.add('active');p.style.display='grid'}
+  });
+});
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const it=q.closest('.faq-item'), was=it.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!was) it.classList.add('open');
+  });
+});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const btn=this.querySelector('button[type="submit"]'), msg=document.getElementById('fmsg');
+  const fn=document.getElementById('fn').value, ln=document.getElementById('ln').value, em=document.getElementById('em').value,
+        pl=document.getElementById('pl').value, sv=document.getElementById('sv').value, ms=document.getElementById('ms').value;
+  if(!fn||!ln||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||!pl||!sv||!ms){
+    msg.className='err'; msg.style.display='block'; msg.textContent='Please fill out all required fields.'; return;
+  }
+  const subject=encodeURIComponent('Portfolio Inquiry — '+sv+' ('+pl+')');
+  const body=encodeURIComponent('Name: '+fn+' '+ln+'\nEmail: '+em+'\nPlatform: '+pl+'\nService: '+sv+'\n\nMessage:\n'+ms);
+  window.location.href='mailto:asrizwan2007@gmail.com?subject='+subject+'&body='+body;
+  msg.className='ok'; msg.style.display='block';
+  msg.textContent='✓ Your email client is opening with your message pre-filled. I will reply within 24 hours!';
+  btn.textContent='Message Prepared ✓'; this.reset();
+});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>
